@@ -63,6 +63,8 @@ class Updater:
         self.lock = threading.Lock()
         self.state = {"phase": "idle", "got": 0, "size": 0, "error": ""}
         self.quit = None            # fonction qui ferme la fenêtre (fournie par desktop.py)
+        # Restes de la mise à jour précédente (installateur ~80 Mo) : on fait le ménage au lancement.
+        shutil.rmtree(self.dir, ignore_errors=True)
 
     def _set(self, **kw) -> None:
         with self.lock:
