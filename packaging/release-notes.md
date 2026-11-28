@@ -1,9 +1,8 @@
-**Playlist2Slsk** 1.2.4.
+**Playlist2Slsk** 1.2.5.
 
 ## Nouveautés
-- **Tu veux juste les disques ?** Sur l'écran d'accueil, colle le lien de n'importe quelle playlist et envoie-la direct vers Discogs (wantlist) ou Bandcamp, sans rien télécharger.
-- « Signaler un problème » : le diagnostic donne la raison de chaque morceau introuvable.
-- Rekordbox : les pochettes s'affichent (JPEG de 800 px au plus). Les morceaux déjà téléchargés sont corrigés au prochain « → Rekordbox ».
+- **Apple Music** : colle le lien d'une playlist publique ou d'un album (⋯ › Partager › Copier le lien). Marche aussi avec « Tu veux juste les disques ? » (Discogs, Bandcamp) et les playlists suivies.
+- La mise à jour fait le ménage : l'installateur téléchargé est supprimé au lancement suivant.
 
 Depuis la 1.2.1, clique simplement sur « Mettre à jour » dans le bandeau de l'appli.
 
