@@ -85,7 +85,7 @@ section.band > .wrap { padding-block: 64px; }
 .sec-head p { max-width: 30em; color: var(--muted); }
 
 /* Sources */
-.sources { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.sources { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .src { border: 2px solid var(--line); background: var(--paper); padding: 16px; display: flex; flex-direction: column; gap: 14px; min-height: 150px; }
 .src i { width: 40px; height: 40px; display: grid; place-items: center; color: #fff; font-style: normal; }
 .src i svg { width: 20px; height: 20px; }
@@ -158,7 +158,7 @@ footer.end b { color: var(--text); }
 @media (max-width: 920px) {
   .hero .wrap { grid-template-columns: 1fr; padding-block: 40px 48px; }
   .record { justify-self: start; max-width: 380px; }
-  .sources { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sources { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .step:nth-child(2) { border-right: 0; }
   .step:nth-child(-n+2) { border-bottom: 2px solid var(--line); }
@@ -202,7 +202,7 @@ footer.end b { color: var(--text); }
       <div>
         <h1>Ta playlist,<br>en <em>vrais</em> fichiers.</h1>
         <p class="lede">Colle le lien d'une playlist. Playlist2Slsk cherche chaque morceau sur Soulseek, le télécharge en FLAC ou en MP3, le renomme, le tague, ajoute la pochette et range le tout, prêt à mixer.</p>
-        <p class="flow mono">Spotify · Deezer · YouTube · SoundCloud · Bandcamp · CSV</p>
+        <p class="flow mono">Spotify · Deezer · Apple Music · YouTube · SoundCloud · Bandcamp · CSV</p>
         <div class="cta" id="telecharger">
           <a class="btn primary" data-dl="mac_arm" href="#installer">Mac Apple Silicon<small>.dmg · M1, M2, M3, M4</small></a>
           <a class="btn" data-dl="mac_intel" href="#installer">Mac Intel<small>.dmg</small></a>
@@ -223,11 +223,12 @@ footer.end b { color: var(--text); }
     <div class="wrap">
       <div class="sec-head">
         <h2 id="h-sources">D'où vient ta playlist ?</h2>
-        <p>Six portes d'entrée. Pas besoin de compte Spotify ou Deezer : un lien public suffit.</p>
+        <p>Sept portes d'entrée. Pas besoin de compte Spotify, Deezer ou Apple Music : un lien public suffit.</p>
       </div>
       <div class="sources">
         <div class="src"><i style="background:#1db954"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9.5c4-1.3 8.5-1 12 1"/><path d="M7 13c3.3-1 6.8-.7 9.6.8"/><path d="M8 16.2c2.6-.7 5.2-.5 7.3.6"/></svg></i><b>Spotify</b><span class="mono">Lien public ou Exportify</span></div>
         <div class="src"><i style="background:#a238ff"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="3.5" height="5"/><rect x="8" y="11" width="3.5" height="9"/><rect x="13" y="7" width="3.5" height="13"/><rect x="18" y="4" width="3.5" height="16"/></svg></i><b>Deezer</b><span class="mono">Playlist publique</span></div>
+        <div class="src"><i style="background:#fa2d48"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 17.5V7l9-2v10.5"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="15.5" r="2"/></svg></i><b>Apple Music</b><span class="mono">Playlist ou album</span></div>
         <div class="src"><i style="background:#ff0033"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l12-7z"/></svg></i><b>YouTube</b><span class="mono">Playlist ou vidéo</span></div>
         <div class="src"><i style="background:#ff5500"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 9v9H8.5v-7.5zM7 11v7H5.5v-6zM4 13v5H2.5v-4.5zM12 7.5c.8-.4 1.7-.5 2.6-.5 3 0 5.4 2.1 5.8 4.9A3 3 0 0 1 20 18h-8z"/></svg></i><b>SoundCloud</b><span class="mono">Playlist ou set</span></div>
         <div class="src"><i style="background:#1da0c3"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6h14l-6 12H2z"/></svg></i><b>Bandcamp</b><span class="mono">Wishlist, collection, album</span></div>
@@ -371,7 +372,7 @@ footer.end b { color: var(--text); }
       </div>
       <div class="note">
         <h3>Soutiens les artistes</h3>
-        <p style="margin-top:6px">Playlist2Slsk est un outil pour organiser ta propre musique : des morceaux que tu possèdes ou que tu as le droit de télécharger. Si un titre tourne dans tes sets, achète-le, sur Bandcamp ou ailleurs. Playlist2Slsk est un projet indépendant, sans lien avec Spotify, Deezer, YouTube, SoundCloud, Bandcamp, Discogs, Soulseek, Native Instruments (Traktor) ou AlphaTheta (Rekordbox) ; ces noms ne servent qu'à indiquer la compatibilité.</p>
+        <p style="margin-top:6px">Playlist2Slsk est un outil pour organiser ta propre musique : des morceaux que tu possèdes ou que tu as le droit de télécharger. Si un titre tourne dans tes sets, achète-le, sur Bandcamp ou ailleurs. Playlist2Slsk est un projet indépendant, sans lien avec Spotify, Deezer, Apple, YouTube, SoundCloud, Bandcamp, Discogs, Soulseek, Native Instruments (Traktor) ou AlphaTheta (Rekordbox) ; ces noms ne servent qu'à indiquer la compatibilité.</p>
       </div>
     </div>
   </section>

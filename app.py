@@ -390,6 +390,8 @@ def load_source(body: dict) -> dict:
                 tracks, name = p2s.read_deezer_url(url)
             elif p2s.BANDCAMP_RE.match(url):
                 tracks, name = p2s.read_bandcamp_url(url)
+            elif p2s.APPLEMUSIC_RE.match(url):
+                tracks, name = p2s.read_applemusic_url(url)
             else:
                 tracks, name = p2s.read_spotify_url(url, cid, sec, spotify_user_token())
         except SystemExit as e:
@@ -1087,7 +1089,8 @@ def find_follow(source: str) -> dict | None:
 def source_kind(url: str) -> str:
     u = url.lower()
     return "youtube" if "youtu" in u else "soundcloud" if "soundcloud" in u else "spotify" if "spotify" in u \
-        else "deezer" if "deezer" in u or "dzr." in u else "bandcamp" if "bandcamp.com" in u else "web"
+        else "deezer" if "deezer" in u or "dzr." in u else "bandcamp" if "bandcamp.com" in u \
+        else "applemusic" if "apple.com" in u else "web"
 
 
 def follow(body: dict) -> dict:
@@ -1096,7 +1099,7 @@ def follow(body: dict) -> dict:
     items = [f for f in load_follows() if f["source"] != source]
     if body.get("follow", True):
         if not followable(source):
-            return {"error": "Seuls les liens Spotify, Deezer, YouTube ou SoundCloud peuvent être suivis : un CSV ne change pas tout seul."}
+            return {"error": "Seuls les liens Spotify, Deezer, Apple Music, YouTube ou SoundCloud peuvent être suivis : un CSV ne change pas tout seul."}
         with S.lock:
             mine = source == S.source
             name = p2s.safe_name(body.get("name") or (S.name if mine else "") or "playlist")

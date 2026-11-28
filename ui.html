@@ -223,8 +223,8 @@ div.cov::after { content: "♪"; display: grid; place-items: center; height: 100
 
 /* Choix de la source */
 .load-title { margin: 0 0 22px; font-size: 48px; font-weight: 900; letter-spacing: -0.045em; line-height: 0.95; }
-.sources { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 1100px) { .sources { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sources { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1100px) { .sources { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .src { display: grid; justify-items: start; gap: 4px; text-align: left; text-transform: none; letter-spacing: 0; background: var(--paper); color: var(--text); padding: 18px; min-height: 150px; }
 .src:hover { background: var(--soft); color: var(--text); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--brand, var(--line)); }
 .src:focus-visible { outline: 3px solid var(--brand, var(--accent)); outline-offset: 2px; }
@@ -232,6 +232,7 @@ div.cov::after { content: "♪"; display: grid; place-items: center; height: 100
 .src-ico { width: 44px; height: 44px; display: grid; place-items: center; margin-bottom: auto; }
 .src-ico svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .src b { font-size: 20px; font-weight: 900; letter-spacing: -0.03em; margin-top: 18px; }
+@media (min-width: 1101px) { .src { padding: 16px 14px; } .src b { font-size: 17px; letter-spacing: -0.04em; } }
 .src small { font: 500 11.5px var(--mono); text-transform: uppercase; color: var(--muted); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .src.on small { color: inherit; opacity: .7; }
 .buy-strip { margin-top: 26px; border: 2px dashed var(--line); padding: 20px 22px; display: grid; gap: 14px; }
@@ -428,6 +429,10 @@ body.has-player main { padding-bottom: 130px; }
           <span class="src-ico" style="background:#a238ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17v-3M9.5 17v-6M14 17V8M18.5 17V5"/></svg></span>
           <b>Deezer</b><small>Playlist publique</small>
         </button>
+        <button class="src" data-src="applemusic" type="button" style="--brand:#fa2d48">
+          <span class="src-ico" style="background:#fa2d48"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 17.5V7l9-2v10.5"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="15.5" r="2"/></svg></span>
+          <b>Apple Music</b><small>Playlist ou album</small>
+        </button>
         <button class="src" data-src="youtube" type="button" style="--brand:#ff0033">
           <span class="src-ico" style="background:#ff0033"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7v10l8.5-5z" fill="#fff" stroke="none"/></svg></span>
           <b>YouTube</b><small>Playlist ou vidéo</small>
@@ -476,7 +481,7 @@ body.has-player main { padding-bottom: 130px; }
 
       <div class="buy-strip">
         <div class="buy-text"><span class="kicker">Du son au disque</span><b>Tu veux juste les disques ?</b>
-          <p>Colle le lien de n'importe quelle playlist : Spotify, Deezer, YouTube, SoundCloud ou Bandcamp. On retrouve les disques sur Discogs pour ta wantlist, ou les morceaux sur Bandcamp, sans rien télécharger.</p></div>
+          <p>Colle le lien de n'importe quelle playlist : Spotify, Deezer, Apple Music, YouTube, SoundCloud ou Bandcamp. On retrouve les disques sur Discogs pour ta wantlist, ou les morceaux sur Bandcamp, sans rien télécharger.</p></div>
         <div class="row">
           <input id="buy-url" type="text" spellcheck="false" autocomplete="off" placeholder="Lien d'une playlist" aria-label="Lien d'une playlist">
           <button id="buy-dg" class="primary" type="button">→ Discogs</button>
@@ -731,7 +736,7 @@ body.has-player main { padding-bottom: 130px; }
       </div>
       <h4 class="about-h">Utilisation</h4>
       <p class="legal">Playlist2Slsk est un outil qui cherche et télécharge des fichiers sur le réseau Soulseek, partagés par ses utilisateurs. Tu es seul responsable de ce que tu télécharges et partages : respecte le droit d'auteur de ton pays et télécharge uniquement ce que tu as le droit d'avoir (ta propre musique, des œuvres libres ou avec l'accord des ayants droit). Soutiens les artistes : le bouton Bandcamp mène à l'achat du morceau.</p>
-      <p class="legal">L'appli n'est ni affiliée à, ni approuvée par Spotify, Deezer, YouTube, SoundCloud, Bandcamp, Soulseek, AlphaTheta (Rekordbox) ou Native Instruments (Traktor). Ces noms sont des marques de leurs propriétaires et ne servent qu'à indiquer la compatibilité. Les playlists sont lues depuis les pages publiques de ces services, qui peuvent changer à tout moment.</p>
+      <p class="legal">L'appli n'est ni affiliée à, ni approuvée par Spotify, Deezer, Apple, YouTube, SoundCloud, Bandcamp, Soulseek, AlphaTheta (Rekordbox) ou Native Instruments (Traktor). Ces noms sont des marques de leurs propriétaires et ne servent qu'à indiquer la compatibilité. Les playlists sont lues depuis les pages publiques de ces services, qui peuvent changer à tout moment.</p>
       <p class="legal">Tout reste sur ton ordinateur : l'appli n'envoie aucune donnée à son auteur. Ton mot de passe Soulseek est enregistré uniquement dans <code>~/.config/sockseek/sockseek.conf</code>.</p>
       <h4 class="about-h">Licence et crédits</h4>
       <p class="legal">Logiciel libre sous licence <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL v3</a>, fourni sans aucune garantie. Code source : <a id="code-link" target="_blank" rel="noopener"></a>. Conçu par <b>Lutin</b>.</p>
@@ -1146,6 +1151,8 @@ const SOURCES = {
     hint: () => "N'importe quelle playlist publique ou un album, sans compte : sur Spotify, ⋯ › Partager › Copier le lien. Jusqu'à 100 titres ; pour une playlist plus longue, privée ou tes titres likés, passe par Exportify ci-dessous." },
   deezer: { label: "Lien de la playlist Deezer", ph: "https://www.deezer.com/fr/playlist/…",
     hint: () => "Une playlist ou un album. La playlist doit être publique (sur Deezer : ⋯ › Rendre publique). Pas besoin de compte." },
+  applemusic: { label: "Lien de la playlist Apple Music", ph: "https://music.apple.com/fr/playlist/…",
+    hint: () => "Une playlist publique ou un album, sans compte : dans Apple Music, ⋯ › Partager › Copier le lien. Ça marche aussi pour tes propres playlists, avec leur lien de partage. Jusqu'à 100 titres ; au-delà, passe par un export CSV (TuneMyMusic, Soundiiz)." },
   youtube: { label: "Lien YouTube", ph: "https://www.youtube.com/playlist?list=…",
     hint: () => "Une playlist, un mix ou une vidéo seule. Les titres des vidéos sont nettoyés automatiquement (année, « HQ », nom de la chaîne…)." },
   bandcamp: { label: "Lien Bandcamp", ph: "https://bandcamp.com/ton-pseudo/wishlist",
@@ -1176,7 +1183,7 @@ $$(".src").forEach(b => b.onclick = () => pickSource(b.dataset.src));
 // Un lien collé d'une autre source bascule tout seul sur le bon bouton.
 $("#url").addEventListener("input", () => {
   const u = $("#url").value;
-  const guess = /deezer|dzr\.page/i.test(u) ? "deezer" : /spotify/i.test(u) ? "spotify" : /youtu/i.test(u) ? "youtube" : /soundcloud/i.test(u) ? "soundcloud" : /bandcamp\.com/i.test(u) ? "bandcamp" : "";
+  const guess = /deezer|dzr\.page/i.test(u) ? "deezer" : /spotify/i.test(u) ? "spotify" : /youtu/i.test(u) ? "youtube" : /music\.apple\.com|itunes\.apple\.com/i.test(u) ? "applemusic" : /soundcloud/i.test(u) ? "soundcloud" : /bandcamp\.com/i.test(u) ? "bandcamp" : "";
   if (guess && guess !== source) { const v = u; pickSource(guess); $("#url").value = v; }
 });
 // Un CSV déposé n'importe où sur l'écran de départ est accepté.
@@ -1261,7 +1268,7 @@ $("#follow").onclick = async () => {
   cur.followed = !cur.followed; renderFollowBtn();
   if (cur.followed) toast("Playlist suivie : retrouve-la dans l'onglet Playlists.");
 };
-const KIND = { spotify: "Spotify", deezer: "Deezer", youtube: "YouTube", soundcloud: "SoundCloud", bandcamp: "Bandcamp", web: "Lien" };
+const KIND = { spotify: "Spotify", deezer: "Deezer", applemusic: "Apple Music", youtube: "YouTube", soundcloud: "SoundCloud", bandcamp: "Bandcamp", web: "Lien" };
 function ago(ts) {
   if (!ts) return "jamais mise à jour";
   const m = Math.round((Date.now() / 1000 - ts) / 60);

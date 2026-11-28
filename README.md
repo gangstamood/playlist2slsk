@@ -131,7 +131,7 @@ Pour publier une version : mettre le numéro dans `VERSION`, puis créer le tag 
 
 ## Sources de playlist
 
-Spotify (lien public ou Exportify), Deezer (playlist publique), YouTube, SoundCloud, **Bandcamp** et CSV.
+Spotify (lien public ou Exportify), Deezer (playlist publique), Apple Music (playlist publique ou album), YouTube, SoundCloud, **Bandcamp** et CSV.
 
 Bandcamp n'a pas d'API publique : `read_bandcamp_url` lit les données embarquées dans les pages (`data-tralbum` pour un album ou un morceau, `data-blob` pour une page fan) et l'API interne `fancollection/1/{wishlist,collection}_items` pour la wishlist et la collection, qui doivent être publiques. Chaque album est déplié en ses morceaux ; sur une compilation, « Artiste - Titre » est séparé. Le bouton Bandcamp d'un morceau venu de Bandcamp pointe directement sur sa page.
 
@@ -141,6 +141,6 @@ Bandcamp n'a pas d'API publique : `read_bandcamp_url` lit les données embarqué
 
 Playlist2Slsk télécharge des fichiers partagés par les utilisateurs du réseau Soulseek. Chaque utilisateur est seul responsable de ce qu'il télécharge et partage, et doit respecter le droit d'auteur applicable. Soutiens les artistes : le bouton Bandcamp mène à l'achat du morceau.
 
-Spotify, Deezer, YouTube, SoundCloud, Bandcamp, Soulseek, rekordbox et Traktor sont des marques de leurs propriétaires. Ce projet n'est ni affilié à, ni approuvé par ces sociétés ; leurs noms indiquent seulement la compatibilité. Les playlists sont lues depuis les pages publiques de ces services, qui peuvent changer sans prévenir.
+Spotify, Deezer, Apple Music, YouTube, SoundCloud, Bandcamp, Soulseek, rekordbox et Traktor sont des marques de leurs propriétaires. Ce projet n'est ni affilié à, ni approuvé par ces sociétés ; leurs noms indiquent seulement la compatibilité. Les playlists sont lues depuis les pages publiques de ces services, qui peuvent changer sans prévenir.
 
 Un problème ou une idée : onglet *Issues* du dépôt, ou dans l'appli Réglages › À propos › *Signaler un problème*.

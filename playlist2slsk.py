@@ -433,6 +433,69 @@ def read_deezer_url(url: str) -> tuple[list[Track], str]:
     return tracks, name
 
 
+# Apple Music : playlists et albums publics. Pas d'API sans clé développeur : on lit les
+# données que la page web embarque (script « serialized-server-data »), comme le site lui-même.
+APPLEMUSIC_RE = re.compile(r"https?://(music|embed\.music|itunes|geo\.music)\.apple\.com/", re.I)
+
+
+def _am_cover(art: dict | None, size: int = 600) -> str:
+    url = ((art or {}).get("dictionary") or {}).get("url") or ""
+    return re.sub(r"\{w\}x\{h\}(\w*)\.\{f\}", rf"{size}x{size}\1.jpg", url)
+
+
+def read_applemusic_url(url: str) -> tuple[list[Track], str]:
+    url = re.sub(r"//(embed\.music|geo\.music|itunes)\.apple\.com/", "//music.apple.com/", url.strip())
+    if not re.search(r"/(playlist|album)/", url):
+        sys.exit("Lien Apple Music non reconnu : il faut une playlist ou un album "
+                 "(dans Apple Music : ⋯ › Partager › Copier le lien).")
+    try:
+        r = requests.get(url, headers=_BC_UA, timeout=20)
+    except requests.RequestException as e:
+        sys.exit(f"Impossible de joindre Apple Music : {e}")
+    m = re.search(r'<script[^>]*id="serialized-server-data"[^>]*>(.*?)</script>', r.text, re.S)
+    if r.status_code == 404 or not m:
+        sys.exit("Apple Music ne montre pas cette playlist : vérifie qu'elle est publique "
+                 "(sur ta playlist : ⋯ › Partager, puis copie le lien), puis réessaie.")
+    try:
+        page = json.loads(m.group(1))
+        sections = page["data"][0]["data"]["sections"]
+    except (ValueError, KeyError, IndexError, TypeError):
+        sys.exit("Page Apple Music illisible : Apple a peut-être changé son site. Passe par un export CSV en attendant.")
+    head = next((x for sec in sections if sec.get("itemKind") == "containerDetailHeaderLockup"
+                 for x in sec.get("items") or []), {})
+    name = head.get("title") or "Apple Music"
+    is_album = "/album/" in url
+    head_artist = ", ".join(l.get("title", "") for l in head.get("subtitleLinks") or []) if is_album else ""
+    head_cover = _am_cover(head.get("artwork"))
+    tracks: list[Track] = []
+    for sec in sections:
+        if sec.get("itemKind") != "trackLockup":
+            continue
+        for it in sec.get("items") or []:
+            if not it.get("title"):
+                continue
+            desc = it.get("contentDescriptor") or {}
+            artists = [l["title"] for l in it.get("subtitleLinks") or [] if l.get("title")] \
+                or _split_artists(re.sub(r"\s+&\s+", ", ", it.get("artistName") or head_artist))
+            album = next((l.get("title", "") for l in it.get("tertiaryLinks") or []), "") or (name if is_album else "")
+            tracks.append(Track(
+                title=it["title"], artists=artists or _split_artists(head_artist),
+                album=re.sub(r"\s+-\s+(Single|EP)$", "", album),
+                album_artist=head_artist,
+                duration_s=round((it.get("duration") or 0) / 1000),
+                uri=f"applemusic:track:{(desc.get('identifiers') or {}).get('storeAdamID', '')}",
+                cover_url=_am_cover(it.get("artwork")) or head_cover,
+                track_no=str(it.get("trackNumber") or "") if is_album else "",
+            ))
+    total = head.get("trackCount")
+    if isinstance(total, int) and total > len(tracks):
+        NOTICES.append(f"Apple Music ne montre que les {len(tracks)} premiers titres de cette playlist "
+                       f"(sur {total}). Pour l'avoir en entier, passe par un export CSV (TuneMyMusic ou Soundiiz).")
+    if not tracks:
+        sys.exit("Aucun morceau lisible dans cette playlist Apple Music.")
+    return tracks, name
+
+
 # Bandcamp : albums, morceaux, wishlist et collection d'un fan (pas d'API publique :
 # on lit les données que la page embarque, comme le fait le site lui-même)
 BANDCAMP_RE = re.compile(r"https?://([a-z0-9-]+\.)*bandcamp\.com(/|$)", re.I)
@@ -1208,6 +1271,8 @@ def main() -> None:
         tracks, src_name = read_deezer_url(args.source)
     elif BANDCAMP_RE.match(args.source):
         tracks, src_name = read_bandcamp_url(args.source)
+    elif APPLEMUSIC_RE.match(args.source):
+        tracks, src_name = read_applemusic_url(args.source)
     else:
         p = Path(args.source).expanduser()
         if not p.is_file():
